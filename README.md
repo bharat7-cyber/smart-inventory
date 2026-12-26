@@ -280,7 +280,7 @@ python3 barcode_scanner.py \
 |----------|---------|-------------|
 | DATABASE_URL | sqlite+aiosqlite:///./smart_inventory.db | DB connection |
 | SECRET_KEY | change-me | JWT signing key |
-| YOLO_MODEL_PATH | runs/detect/train/weights/best.pt | YOLO model |
+| YOLO_MODEL_PATH | backend/models/best.pt | YOLO model |
 | SNAPSHOT_DIR | ./snapshots | Snapshot storage path |
 | DEAD_STOCK_THRESHOLD_DAYS | 30 | Days before flagging |
 | EXPIRY_ALERT_DAYS | 30 | Days before expiry alert |

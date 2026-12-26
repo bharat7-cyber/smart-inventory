@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings
 from pydantic import field_validator
 from typing import List
 import os
+from pathlib import Path
 
 
 class Settings(BaseSettings):
@@ -20,7 +21,7 @@ class Settings(BaseSettings):
 
     # ── Paths ─────────────────────────────────────────────────
     SNAPSHOT_DIR: str = "./snapshots"
-    YOLO_MODEL_PATH: str = "E:\smart-inventory\smart-inventory\backend\models\best.pt"
+    YOLO_MODEL_PATH: str = str(Path(__file__).resolve().parents[1] / "models" / "best.pt")
 
     # ── CORS ──────────────────────────────────────────────────
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
