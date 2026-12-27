@@ -280,7 +280,7 @@ python3 barcode_scanner.py \
 |----------|---------|-------------|
 | DATABASE_URL | sqlite+aiosqlite:///./smart_inventory.db | DB connection |
 | SECRET_KEY | change-me | JWT signing key |
-| YOLO_MODEL_PATH | backend/models/best.pt | YOLO model |
+| YOLO_MODEL_PATH | backend/models/yolov8n.pt | YOLO model |
 | SNAPSHOT_DIR | ./snapshots | Snapshot storage path |
 | DEAD_STOCK_THRESHOLD_DAYS | 30 | Days before flagging |
 | EXPIRY_ALERT_DAYS | 30 | Days before expiry alert |
@@ -369,3 +369,9 @@ server {
 ---
 
 *Built with FastAPI + React + YOLOv8 + EasyOCR + pyzbar + Raspberry Pi 4*
+
+## Detection model
+
+By default the app uses the pretrained YOLOv8n COCO model and detects only bottles, cups and books.
+It does not recognise specific packaged products.
+Set `YOLO_MODEL_PATH` to use a custom model. `backend/models/best.pt` is an early experiment that does not detect reliably.

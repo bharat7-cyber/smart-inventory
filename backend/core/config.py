@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     # ── Paths ─────────────────────────────────────────────────
     SNAPSHOT_DIR: str = "./snapshots"
-    YOLO_MODEL_PATH: str = str(Path(__file__).resolve().parents[1] / "models" / "best.pt")
+    YOLO_MODEL_PATH: str = str(Path(__file__).resolve().parents[1] / "models" / "yolov8n.pt")
 
     # ── CORS ──────────────────────────────────────────────────
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
