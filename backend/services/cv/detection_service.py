@@ -582,6 +582,8 @@ class DetectionService:
             verbose=False,
             conf=0.60,
             iou=0.45,
+            # Stock COCO model: keep only bottle, cup, book. Custom models: all classes.
+            classes=[39, 41, 73] if "bottle" in self.model.names.values() else None,
         )[0]
 
         raw_detections:   List[dict]    = []
