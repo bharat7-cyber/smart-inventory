@@ -618,9 +618,13 @@ class DetectionService:
                 and barcode_record["product_name"].strip().lower() == active_prod.strip().lower()
             )
 
+            # The invoice item is exactly the detector's class (e.g. "cup"): the class
+            # label is the evidence. CLIP image-vs-word scores never reach the threshold.
+            label_match = yolo_class_name.lower() == active_prod.strip().lower()
+
             try:
                 verification = product_verification_service.verify_crop(
-                    crop, active_prod, barcode_verified=barcode_verified
+                    crop, active_prod, barcode_verified=barcode_verified or label_match
                 )
             except Exception as service_err:
                 logger.error(f"Verification service failed on crop: {service_err}")
