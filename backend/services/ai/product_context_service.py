@@ -1,5 +1,4 @@
 from services.catalog.catalog_service import catalog_service
-from services.search.global_search_service import global_search_service
 
 class ProductContextService:
 
@@ -11,13 +10,7 @@ class ProductContextService:
             print("FOUND IN CATALOG")
             return image
 
-        global_product = await global_search_service.search_product(
-    product_name
-)
-
-        if not global_product:
-         return None
-
-        return global_product.get("image_url")
+        # No online image lookup: detection does not need a reference image.
+        return None
 
 product_context_service = ProductContextService()

@@ -195,6 +195,7 @@ class VirtualLineCrossingCounter:
             det["track_id"]    = self._next_id
             det["crossed_line"] = False
             self.tracks[self._next_id] = {"bbox": det["bbox"]}
+            matched_tracks.add(self._next_id)  # keep new tracks for the next frame
             self._next_id += 1
             results.append(det)
 
