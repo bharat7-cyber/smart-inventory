@@ -751,7 +751,8 @@ class DetectionService:
             })
 
         if first_mismatch is not None:
-            self.counter.reset()
+            # Keep the count: one doubtful frame must not wipe what was already counted.
+            first_mismatch["count"] = self.counter.count
             return first_mismatch
 
         enriched, count   = self.counter.update(raw_detections, h)

@@ -6,7 +6,7 @@ import numpy as np
 from services.ai.embeddings_manager import embeddings_manager
 
 STORE = Path(__file__).resolve().parents[2] / "data" / "taught_products.npz"
-MIN_SCORE = 0.80
+MIN_SCORE = 0.75
 
 
 class TeachService:
