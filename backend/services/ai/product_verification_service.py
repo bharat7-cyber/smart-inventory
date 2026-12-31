@@ -10,6 +10,7 @@ import numpy as np
 from services.ai.embeddings_manager import embeddings_manager
 from services.ai.product_embedding_service import product_embedding_service
 from core.logger import logger
+from services.ai.teach_service import MIN_SCORE, teach_service
 from services.ai.barcode_truth_service import barcode_truth_service
 from services.ai.variant_detection_service import VariantDetectionService
 
@@ -34,6 +35,19 @@ BARCODE_TRUTH_FLOOR = 0.70
 class ProductVerificationService:
 
     def verify_crop(self, crop: np.ndarray, active_invoice_product: str, barcode_verified: bool = False) -> dict:
+        # Products taught by the owner are decided by photo similarity.
+        if crop is not None and crop.size and teach_service.knows(active_invoice_product):
+            name, score = teach_service.best_match(crop)
+            ok = score >= MIN_SCORE and name == active_invoice_product.strip().lower()
+            return {
+                "status": "match" if ok else "mismatch",
+                "invoice_product": active_invoice_product,
+                "similarity_score": score,
+                "detected_product": name if score >= MIN_SCORE else "unknown",
+                "variant_fraud": False,
+                "variant_reason": "",
+            }
+
         """
         1. Encodes the bounding-box crop to a 512-dim CLIP embedding.
         2. Computes max cosine similarity against all cached reference embeddings

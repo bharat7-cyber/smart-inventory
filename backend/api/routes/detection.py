@@ -108,6 +108,21 @@ async def get_video_feed(
         )
 
 
+@router.post("/teach/{item_id}")
+async def teach_product(item_id: int, db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
+    """Save the object now in front of the camera as this invoice item's product."""
+    from db.models import InvoiceItem
+
+    item = await db.get(InvoiceItem, item_id)
+    if item is None:
+        raise HTTPException(404, "Item not found")
+    try:
+        photos = detection_service.teach(item.product_name)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    return {"product": item.product_name, "photos": photos}
+
+
 @router.post("/stop-feed")
 async def stop_video_feed():
     """Suspends frame extraction loop processing layers across hardware capture blocks."""

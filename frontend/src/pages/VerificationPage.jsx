@@ -289,6 +289,17 @@ export default function VerificationPage() {
     }
   }
 
+  const teachProduct = async () => {
+    const active = liveStatus?.items.find((i) => i.is_active)
+    if (!active) return toast.error('Activate a product first.')
+    try {
+      const { data } = await detectionAPI.teach(active.id)
+      toast.success(`Saved ${data.product} (${data.photos} photo(s)).`)
+    } catch (err) {
+      toast.error(err.response?.data?.detail || 'Could not save the product.')
+    }
+  }
+
   const finalizeInvoice = async () => {
     if (!selectedId) return
     setLoading(true)
@@ -373,6 +384,10 @@ export default function VerificationPage() {
 
             <button onClick={loadStatus} className="p-2 bg-surface-3 hover:bg-surface-4 text-ink rounded-xl border border-surface-4 transition-colors">
               <RefreshCw size={15} />
+            </button>
+
+            <button onClick={teachProduct} className="px-4 py-2 bg-surface-3 hover:bg-surface-4 text-ink rounded-xl border border-surface-4 font-medium text-xs">
+              Teach product
             </button>
 
             <button

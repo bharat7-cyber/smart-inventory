@@ -538,6 +538,20 @@ class DetectionService:
     def set_active_product(self, product_name: Optional[str]):
         self.set_active_invoice_product(product_name)
 
+    def teach(self, product_name: str) -> int:
+        """Remember the biggest object in the latest camera frame as product_name."""
+        from services.ai.teach_service import teach_service
+
+        frame = getattr(self, "last_frame", None)
+        if frame is None:
+            raise ValueError("Start the camera first")
+        classes = [39, 41, 73] if "bottle" in self.model.names.values() else None
+        boxes = self.model(frame, conf=0.25, classes=classes, verbose=False)[0].boxes.xyxy.tolist()
+        if not boxes:
+            raise ValueError("No object found in the frame. Move it closer and try again")
+        x1, y1, x2, y2 = map(int, max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])))
+        return teach_service.add(product_name, frame[y1:y2, x1:x2])
+
     def reset_counter(self):
         self.counter.reset()
 
@@ -572,6 +586,7 @@ class DetectionService:
     # ------------------------------------------------------------------
 
     def process_frame(self, frame: np.ndarray, save_snapshots: bool = True) -> dict:
+        self.last_frame = frame.copy()  # used by teach()
         if self.model is None:
             self.load_model()
 

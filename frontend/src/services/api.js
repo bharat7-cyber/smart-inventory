@@ -83,6 +83,8 @@ export const detectionAPI = {
     return api.post(`/detection/process-frame/${itemId}`, fd)
   },
 
+  teach: (itemId) => api.post(`/detection/teach/${itemId}`),
+
   stopFeed: () => api.post('/detection/stop-feed'),
 
   /**
