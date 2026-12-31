@@ -429,6 +429,12 @@ async def finalize_invoice(
     # Halt streaming loops running across active background threads
     detection_service.stop_stream()
 
+    # Save the live count first, so the report matches what was on screen.
+    active = next((i for i in inv.items if i.is_active), None)
+    if active:
+        active.detected_qty = detection_service.counter.count
+        _update_item_status(active)
+
     total_expected = sum(i.expected_qty for i in inv.items)
     total_detected = sum(i.detected_qty for i in inv.items)
     total_missing = sum(max(0, i.expected_qty - i.detected_qty) for i in inv.items)
